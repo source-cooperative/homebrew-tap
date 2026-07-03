@@ -1,25 +1,25 @@
 class SourceCoop < Formula
   desc "CLI for Source Cooperative — OIDC login and STS credential exchange"
   homepage "https://source.coop"
-  version "0.1.3"
+  version "0.2.0"
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/source-cooperative/source-coop-cli/releases/download/v0.1.3/source-coop-cli-aarch64-apple-darwin.tar.xz"
-      sha256 "8b836a215cca3e81bb1f5451e2c53eb62347cad3359ae57ba502343da800ffbf"
+      url "https://github.com/source-cooperative/source-coop-cli/releases/download/v0.2.0/source-coop-cli-aarch64-apple-darwin.tar.xz"
+      sha256 "68091ba7e43e6d590733c80fcc6d24c5c22badea6a303299c40f148ad07b03c8"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/source-cooperative/source-coop-cli/releases/download/v0.1.3/source-coop-cli-x86_64-apple-darwin.tar.xz"
-      sha256 "eb5d5ff9125b8a420694ccbd4f53ce546393e8e06388c24cc01f7126eb56f8cc"
+      url "https://github.com/source-cooperative/source-coop-cli/releases/download/v0.2.0/source-coop-cli-x86_64-apple-darwin.tar.xz"
+      sha256 "1735da77db56d1195886d8498ccd7de0bc7112d94ab9e5841e1e76cb775b2f8b"
     end
   end
   if OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/source-cooperative/source-coop-cli/releases/download/v0.1.3/source-coop-cli-aarch64-unknown-linux-gnu.tar.xz"
-      sha256 "f84c22a1783f29666f47f0d6ebfb28d55f8ef1ae144a1b4adae3928a7c4e152e"
+      url "https://github.com/source-cooperative/source-coop-cli/releases/download/v0.2.0/source-coop-cli-aarch64-unknown-linux-gnu.tar.xz"
+      sha256 "cce01751e6186ea5d221dcd09a4d873aeca24e51fc2adeb0e796579a73a30e4d"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/source-cooperative/source-coop-cli/releases/download/v0.1.3/source-coop-cli-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "15579450384f29327a235777423ad4365ef49944717bc0429e9a990ea3de9e41"
+      url "https://github.com/source-cooperative/source-coop-cli/releases/download/v0.2.0/source-coop-cli-x86_64-unknown-linux-gnu.tar.xz"
+      sha256 "8829033cb0283f7258e29e86c8b65e466e63915991c774f9616a710d7bf02572"
     end
   end
   license any_of: ["MIT", "Apache-2.0"]
