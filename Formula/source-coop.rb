@@ -1,28 +1,28 @@
 class SourceCoop < Formula
   desc "CLI for Source Cooperative — OIDC login and STS credential exchange"
   homepage "https://source.coop"
-  version "0.2.0"
+  version "0.3.0"
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/source-cooperative/source-coop-cli/releases/download/v0.2.0/source-coop-cli-aarch64-apple-darwin.tar.xz"
-      sha256 "68091ba7e43e6d590733c80fcc6d24c5c22badea6a303299c40f148ad07b03c8"
+      url "https://github.com/source-cooperative/source-coop-cli/releases/download/v0.3.0/source-coop-cli-aarch64-apple-darwin.tar.xz"
+      sha256 "63e31eb19743fd442e0179039d8324f2d9b5c8e85025995285086787cbafb0d0"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/source-cooperative/source-coop-cli/releases/download/v0.2.0/source-coop-cli-x86_64-apple-darwin.tar.xz"
-      sha256 "1735da77db56d1195886d8498ccd7de0bc7112d94ab9e5841e1e76cb775b2f8b"
+      url "https://github.com/source-cooperative/source-coop-cli/releases/download/v0.3.0/source-coop-cli-x86_64-apple-darwin.tar.xz"
+      sha256 "27c11ae03d20c2956efe33cbb9b0112fca1248a1c097f76b2e53f7af1eab3770"
     end
   end
   if OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/source-cooperative/source-coop-cli/releases/download/v0.2.0/source-coop-cli-aarch64-unknown-linux-gnu.tar.xz"
-      sha256 "cce01751e6186ea5d221dcd09a4d873aeca24e51fc2adeb0e796579a73a30e4d"
+      url "https://github.com/source-cooperative/source-coop-cli/releases/download/v0.3.0/source-coop-cli-aarch64-unknown-linux-gnu.tar.xz"
+      sha256 "17f80519a7d421b197381a56251516a14a86f6a035d685c4d7d2d4b2a1e6917e"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/source-cooperative/source-coop-cli/releases/download/v0.2.0/source-coop-cli-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "8829033cb0283f7258e29e86c8b65e466e63915991c774f9616a710d7bf02572"
+      url "https://github.com/source-cooperative/source-coop-cli/releases/download/v0.3.0/source-coop-cli-x86_64-unknown-linux-gnu.tar.xz"
+      sha256 "213f8d0d2525d66fa8b8a022ecea397847b15c3d42c8bd87470f370b9b3236c0"
     end
   end
-  license any_of: ["MIT", "Apache-2.0"]
+  license "Apache-2.0"
 
   BINARY_ALIASES = {
     "aarch64-apple-darwin":      {},
@@ -48,10 +48,18 @@ class SourceCoop < Formula
   end
 
   def install
-    bin.install "source-coop" if OS.mac? && Hardware::CPU.arm?
-    bin.install "source-coop" if OS.mac? && Hardware::CPU.intel?
-    bin.install "source-coop" if OS.linux? && Hardware::CPU.arm?
-    bin.install "source-coop" if OS.linux? && Hardware::CPU.intel?
+    if OS.mac? && Hardware::CPU.arm?
+      bin.install "source-coop"
+    end
+    if OS.mac? && Hardware::CPU.intel?
+      bin.install "source-coop"
+    end
+    if OS.linux? && Hardware::CPU.arm?
+      bin.install "source-coop"
+    end
+    if OS.linux? && Hardware::CPU.intel?
+      bin.install "source-coop"
+    end
 
     install_binary_aliases!
 
